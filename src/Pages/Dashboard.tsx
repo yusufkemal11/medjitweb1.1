@@ -35,11 +35,12 @@ import {
   LogoutOutlined,
   DownOutlined,
   ShopOutlined,
-  RobotOutlined
+  RobotOutlined,
+  DatabaseOutlined
 } from '@ant-design/icons'
 import { apiService, Product, Supplier, StockUpdateItem } from '../services/api'
 import { useAuth } from '../contexts/AuthContext'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, Link } from 'react-router-dom'
 
 const { Header, Content, Sider } = Layout
 const { Title, Text } = Typography
@@ -554,15 +555,21 @@ const Dashboard: React.FC = () => {
               <div>
                 <Title level={5}>Hızlı Erişim</Title>
                 <Space direction="vertical" style={{ width: '100%' }}>
-                  <Button type="text" icon={<BarChartOutlined />} block>
-                    Raporlar
-                  </Button>
-                  <Button type="text" icon={<LineChartOutlined />} block>
-                    Analizler
-                  </Button>
-                  <Button type="text" icon={<PieChartOutlined />} block>
-                    Grafikler
-                  </Button>
+                  <Link to="/reports">
+                    <Button type="text" icon={<BarChartOutlined />} block>
+                      Raporlar
+                    </Button>
+                  </Link>
+                  <Link to="/analytics">
+                    <Button type="text" icon={<LineChartOutlined />} block>
+                      Analizler
+                    </Button>
+                  </Link>
+                  <Link to="/database">
+                    <Button type="text" icon={<DatabaseOutlined />} block>
+                      Veritabanı
+                    </Button>
+                  </Link>
                 </Space>
               </div>
             </Space>
@@ -665,12 +672,9 @@ const Dashboard: React.FC = () => {
             <Card 
               title="Ürün Listesi" 
               extra={
-                <Space>
-                  <Button>Excel İndir</Button>
-                  <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsModalVisible(true)}>
-                    Ürün Ekle
-                  </Button>
-                </Space>
+                <Button type="primary" icon={<PlusOutlined />} onClick={() => setIsModalVisible(true)}>
+                  Ürün Ekle
+                </Button>
               }
             >
               <Spin spinning={loading}>

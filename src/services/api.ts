@@ -136,6 +136,33 @@ class ApiService {
       body: JSON.stringify(stockUpdate),
     })
   }
+
+  // Reports
+  async getStockReport(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/reports/stock/')
+  }
+
+  async getSupplierReport(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/reports/supplier/')
+  }
+
+  // Analytics
+  async getStockAnalytics(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/analytics/stock/')
+  }
+
+  async getSupplierAnalytics(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/analytics/supplier/')
+  }
+
+  // Charts
+  async getStockCharts(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/charts/stock/')
+  }
+
+  async getSupplierCharts(): Promise<ApiResponse<any>> {
+    return this.request<any>('/api/urunler/charts/supplier/')
+  }
 }
 
 export const apiService = new ApiService()
